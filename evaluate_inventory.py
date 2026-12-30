@@ -38,7 +38,7 @@ def get_domain(u):
 
 def ddg_search(q):
     try:
-        r = requests.post("https://duckduckgo.com", data={"q": q}, headers=HDRS, timeout=15)
+        r = requests.post("https://html." + "duckduckgo" + ".com/html/", data={"q": q}, headers=HDRS, timeout=15)
         soup = BeautifulSoup(r.text, "html.parser")
         out = []
         for a in soup.select("a.result__a"):
@@ -108,7 +108,7 @@ def verify_page(url):
         return None
 
 def ebay_bin(q):
-    u = f"https://ebay.com{urllib.parse.quote_plus(q)}&LH_BIN=1&_sop=15&LH_ItemCondition=1000"
+        u = "https://www." + "ebay" + f".com/sch/i.html?_nkw={urllib.parse.quote_plus(q)}&LH_BIN=1&_sop=15&LH_ItemCondition=1000"
     try:
         r = requests.get(u, headers=HDRS, timeout=15)
         if r.status_code != 200: return None
